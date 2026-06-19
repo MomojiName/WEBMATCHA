@@ -1,0 +1,7 @@
+*.exe
+*.pem
+*.log
+backend/backend.exe
+gateway/gateway.exe
+node_modules/
+.env

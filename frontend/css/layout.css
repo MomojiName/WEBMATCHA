@@ -1,0 +1,343 @@
+/* Header & Navigation */
+header {
+	position: fixed;
+	top: 0;
+	left: 0;
+	width: 100%;
+	z-index: 100;
+	background: rgba(10, 11, 14, 0.7);
+	backdrop-filter: blur(12px);
+	-webkit-backdrop-filter: blur(12px);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.nav-container {
+	max-width: 1200px;
+	margin: 0 auto;
+	padding: 1.2rem 2rem;
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+}
+
+.logo {
+	font-family: var(--font-title);
+	font-weight: 800;
+	font-size: 1.3rem;
+	letter-spacing: 0.15em;
+	color: var(--text-main);
+	text-transform: uppercase;
+}
+
+.nav-links {
+	display: flex;
+	gap: 1.5rem;
+	align-items: center;
+}
+
+.nav-link {
+	color: var(--text-muted);
+	font-weight: 500;
+	font-size: 1rem;
+	text-decoration: none;
+	transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.nav-link:hover {
+	color: var(--text-main);
+	transform: translateY(-1px);
+}
+
+.logo span {
+	color: var(--accent-primary);
+}
+
+/* Sections Base */
+section {
+	padding: 6rem 2rem;
+	position: relative;
+	overflow: hidden;
+}
+
+.container {
+	max-width: 1200px;
+	margin: 0 auto;
+	position: relative;
+	z-index: 2;
+}
+
+/* Hero Section */
+.hero-section {
+	min-height: 90vh;
+	display: flex;
+	align-items: center;
+	padding-top: 8rem;
+	background: radial-gradient(circle at 80% 50%, rgba(123, 166, 104, 0.15) 0%, transparent 60%), var(--bg-primary);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.hero-grid {
+	display: grid;
+	grid-template-columns: 1.2fr 0.8fr;
+	gap: 4rem;
+	align-items: center;
+	width: 100%;
+}
+
+.hero-content {
+	display: flex;
+	flex-direction: column;
+	gap: 1.8rem;
+}
+
+.hero-title {
+	font-family: var(--font-title);
+	font-size: 5rem;
+	font-weight: 800;
+	line-height: 1.1;
+	color: var(--text-main);
+	letter-spacing: -0.02em;
+}
+
+.hero-title span {
+	background: linear-gradient(135deg, var(--accent-primary) 0%, var(--accent-light) 100%);
+	-webkit-background-clip: text;
+	-webkit-text-fill-color: transparent;
+	display: block;
+	padding-bottom: 0.15em;
+}
+
+.hero-desc {
+	font-size: 1.15rem;
+	color: var(--text-muted);
+	max-width: 540px;
+	line-height: 1.7;
+}
+
+.hero-buttons {
+	display: flex;
+	gap: 1rem;
+	flex-wrap: wrap;
+	margin-top: 1rem;
+}
+
+.hero-mascot-container {
+	position: relative;
+	display: flex;
+	justify-content: center;
+	align-items: center;
+}
+
+/* Hero decorative background circles */
+.hero-bg-circles {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 600px;
+	height: 600px;
+	pointer-events: none;
+	opacity: 0.35;
+	z-index: 1;
+}
+
+.hero-circle {
+	position: absolute;
+	border: 1px dashed rgba(123, 166, 104, 0.4);
+	border-radius: 50%;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	animation: rotateCircle 45s linear infinite;
+}
+
+.circle-1 { width: 100%; height: 100%; }
+.circle-2 { width: 80%; height: 80%; animation-duration: 30s; animation-direction: reverse; }
+.circle-3 { width: 55%; height: 55%; animation-duration: 20s; }
+
+@keyframes rotateCircle {
+	from { transform: translate(-50%, -50%) rotate(0deg); }
+	to { transform: translate(-50%, -50%) rotate(360deg); }
+}
+
+/* How to Invite Section */
+.invite-section {
+	background: var(--bg-secondary);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.invite-grid {
+	display: grid;
+	grid-template-columns: 0.8fr 1.2fr;
+	gap: 4rem;
+	align-items: center;
+}
+
+.invite-content {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+.section-title {
+	font-family: var(--font-title);
+	font-size: 2.5rem;
+	font-weight: 700;
+	color: var(--text-main);
+	letter-spacing: -0.01em;
+}
+
+.section-title span {
+	color: var(--accent-primary);
+}
+
+.invite-buttons {
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+	max-width: 320px;
+	margin-top: 1rem;
+}
+
+/* How to Play Section */
+.play-section {
+	background: radial-gradient(circle at 10% 80%, rgba(123, 166, 104, 0.08) 0%, transparent 50%), var(--bg-primary);
+	border-bottom: 1px solid var(--border-color);
+	/* Elegant dot grid overlay */
+	background-image: radial-gradient(rgba(255, 255, 255, 0.03) 1.5px, transparent 1.5px);
+	background-size: 24px 24px;
+}
+
+.play-grid {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 4rem;
+	align-items: flex-start;
+}
+
+.play-guide-content {
+	display: flex;
+	flex-direction: column;
+	gap: 1.5rem;
+}
+
+/* Dashboard / Bot Status Section */
+.dashboard-section {
+	background: var(--bg-secondary);
+	border-bottom: 1px solid var(--border-color);
+}
+
+.dashboard-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-end;
+	margin-bottom: 3rem;
+}
+
+.dashboard-title-group {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+}
+
+.dashboard-grid {
+	display: grid;
+	grid-template-columns: repeat(12, 1fr);
+	gap: 1.5rem;
+}
+
+/* Footer */
+footer {
+	background: #060709;
+	padding: 4rem 2rem;
+	text-align: center;
+	border-top: 1px solid var(--border-color);
+	font-size: 0.9rem;
+	color: var(--text-muted);
+}
+
+.footer-content {
+	max-width: 1200px;
+	margin: 0 auto;
+	display: flex;
+	flex-direction: column;
+	gap: 1rem;
+}
+
+.footer-links {
+	display: flex;
+	justify-content: center;
+	gap: 1.5rem;
+}
+
+.footer-links a:hover {
+	color: var(--accent-primary);
+}
+
+/* Responsive Queries */
+@media (max-width: 1024px) {
+	.hero-grid {
+		grid-template-columns: 1fr;
+		gap: 3rem;
+		text-align: center;
+	}
+	
+	.hero-content {
+		align-items: center;
+	}
+	
+	.hero-title {
+		font-size: 4rem;
+	}
+	
+	.hero-desc {
+		max-width: 600px;
+	}
+	
+	.hero-buttons {
+		justify-content: center;
+	}
+	
+	.invite-grid {
+		grid-template-columns: 1fr;
+		gap: 3rem;
+		text-align: center;
+	}
+	
+	.invite-buttons {
+		margin: 0 auto;
+	}
+	
+	.play-grid {
+		grid-template-columns: 1fr;
+		gap: 3rem;
+	}
+	
+	.dashboard-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+@media (max-width: 768px) {
+	.nav-links {
+		display: none;
+	}
+
+	section {
+		padding: 4rem 1.5rem;
+	}
+	
+	.hero-title {
+		font-size: 3rem;
+	}
+	
+	.section-title {
+		font-size: 2rem;
+	}
+	
+	.dashboard-header {
+		flex-direction: column;
+		align-items: flex-start;
+		gap: 1rem;
+	}
+}

@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<meta name="description" content="MatchaV2 บอท HR และระบบเช็คชื่อรายงานตัวสำหรับ Discord ช่วยจัดการสถิติวันทำงาน วันลา และ Daily Report ของทีมได้อัตโนมัติตลอด 24 ชั่วโมง">
+	<title>MatchaV2 - บอท HR และเช็คชื่อสำหรับดิสคอร์ด</title>
+	
+	<!-- Stylesheets -->
+	<link rel="stylesheet" href="css/variables.css">
+	<link rel="stylesheet" href="css/layout.css">
+	<link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+	<!-- Navigation Bar -->
+	<header>
+		<div class="nav-container">
+			<a href="#" class="logo" id="nav-logo">Matcha<span>V2</span></a>
+			
+			<nav class="nav-links">
+				<a href="#hero" class="nav-link">หน้าหลัก</a>
+				<a href="#how-to-play" class="nav-link">คู่มือ</a>
+				<a href="#status-dashboard" class="nav-link">สถานะ</a>
+				<a href="#credit" class="nav-link">Credit</a>
+				<a href="#calendar" class="nav-link">ปฏิทิน</a>
+				<a href="#house-categories" class="nav-link">หมวดคัดสรรบ้าน</a>
+			</nav>
+
+			<button class="btn-menu" id="menu-toggle" aria-label="Open Navigation Menu">
+				เปิดเมนู 
+				<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+					<line x1="4" x2="20" y1="12" y2="12"></line>
+					<line x1="4" x2="20" y1="6" y2="6"></line>
+					<line x1="4" x2="20" y1="18" y2="18"></line>
+				</svg>
+			</button>
+		</div>
+	</header>
+
+	<!-- Hero Section -->
+	<section class="hero-section" id="hero">
+		<div class="hero-bg-circles">
+			<div class="hero-circle circle-1"></div>
+			<div class="hero-circle circle-2"></div>
+			<div class="hero-circle circle-3"></div>
+		</div>
+		<div class="container hero-grid">
+			<div class="hero-content">
+				<h1 class="hero-title" id="main-title">
+					MatchaV2
+					<span>บอท HR คุณภาพสูง</span>
+				</h1>
+				<p class="hero-desc" id="main-description">
+					บอทจัดการระบบ HR และรายงานตัวสำหรับ Discord ช่วยให้การส่ง Daily Report, เช็คอินเข้างาน/ออกงาน, จัดการใบลา และดูสถิติพนักงานเป็นเรื่องง่ายและอัตโนมัติ 100%
+				</p>
+				<div class="hero-buttons">
+					<a href="https://discord.com/oauth2/authorize?client_id=1511943480619040768" target="_blank" class="btn btn-primary" id="btn-invite-discord">
+						เชิญบอทเข้าดิสคอร์ด
+						<span class="btn-icon">↗</span>
+					</a>
+					<a href="#how-to-play" class="btn btn-secondary" id="btn-unlock-links">
+						คู่มือการใช้งาน
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+							<path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+						</svg>
+					</a>
+					<a href="#" class="btn btn-secondary" id="btn-discord-support">
+						ดิสช่วยเหลือ
+						<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+							<circle cx="12" cy="12" r="3"></circle>
+							<path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+						</svg>
+					</a>
+				</div>
+			</div>
+			<div class="hero-mascot-container">
+				<div class="mascot-image-wrapper">
+					<img src="assets/mascot.png" id="hero-mascot" alt="MatchaV2 Mascot Character">
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- How to Invite Section -->
+	<section class="invite-section" id="how-to-invite">
+		<div class="container invite-grid">
+			<div class="mascot-waving-wrapper">
+				<img src="assets/mascot_wave.png" id="invite-mascot" alt="Mascot Waving Character">
+			</div>
+			<div class="invite-content">
+				<h2 class="section-title" id="invite-title">วิธีเอาบอท<span>เข้าดิส</span></h2>
+				<p style="color: var(--text-muted);">
+					คุณสามารถเชิญบอท HR น้องมัทฉะ MatchaV2 เข้าเซิร์ฟเวอร์ดิสคอร์ดของคุณเพื่อเริ่มระบบรายงานตัวได้ในไม่กี่คลิก
+				</p>
+				<div class="invite-buttons">
+					<a href="https://discord.com/oauth2/authorize?client_id=1511943480619040768" target="_blank" class="btn btn-secondary" style="justify-content: flex-start;" id="btn-invite-web">
+						<span style="margin-right: 0.5rem;">→</span>
+						เชิญบอทจากบนเว็บ
+					</a>
+					<a href="https://discord.com/oauth2/authorize?client_id=1511943480619040768" target="_blank" class="btn btn-secondary" style="justify-content: flex-start;" id="btn-invite-discord-app">
+						<span style="margin-right: 0.5rem;">→</span>
+						เชิญบอทจากในดิส
+					</a>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- How to Play Section -->
+	<section class="play-section" id="how-to-play">
+		<div class="container play-grid">
+			<div class="play-guide-content">
+				<h2 class="section-title">คู่มือการใช้งาน<span>บอท MatchaV2</span></h2>
+				<p style="color: var(--text-muted); font-size: 0.95rem;">
+					คู่มือการใช้งานรายงานตัว เช็คเข้า-ออกงาน และระบบตรวจสอบสถิติ
+				</p>
+				<div class="commands-wrapper">
+					<div class="tabs-container" id="commands-tabs-selector">
+						<button class="tab-btn active" data-category="general">🍵 ทั่วไป</button>
+						<button class="tab-btn" data-category="admin">🎓 แอดมิน</button>
+						<button class="tab-btn" data-category="log">📊 เช็คอิน</button>
+						<button class="tab-btn" data-category="test">🧪 จำลอง</button>
+					</div>
+					<div id="bot-commands-container" class="commands-container">
+						<!-- Loaded dynamically from API -->
+						<span style="color: var(--text-muted);">กำลังโหลดรายการคำสั่ง...</span>
+					</div>
+				</div>
+			</div>
+			
+			<!-- Right Side: Terminal & Discord Mockup -->
+			<div class="play-right-col" style="display: flex; flex-direction: column; gap: 2rem;">
+				<!-- Terminal Simulator -->
+				<div class="terminal-window" id="terminal-emulator">
+					<div class="terminal-header">
+						<div class="terminal-dots">
+							<div class="terminal-dot dot-red"></div>
+							<div class="terminal-dot dot-yellow"></div>
+							<div class="terminal-dot dot-green"></div>
+						</div>
+						<span class="terminal-title">matchav2 - command line</span>
+					</div>
+					<div class="terminal-body">
+						<div class="terminal-input-line">
+							<span class="terminal-prompt">$</span>
+							<span id="terminal-typed-text"></span>
+							<span class="cursor"></span>
+						</div>
+						<div class="terminal-output" id="terminal-output-log">
+							กำลังรอการพิมพ์คำสั่ง...
+						</div>
+					</div>
+				</div>
+
+				<!-- Discord UI Mockup -->
+				<div class="discord-mockup" id="discord-mockup">
+					<!-- Command Autocomplete Popup -->
+					<div class="discord-popup" id="discord-popup">
+						<div class="discord-popup-header">
+							<span class="discord-popup-title">COMMANDS MATCHING</span>
+						</div>
+						<div class="discord-popup-item active" id="discord-popup-cmd">
+							<div class="discord-avatar">🍵</div>
+							<div class="discord-cmd-info">
+								<span class="discord-cmd-name" id="discord-mockup-name">/matcha</span>
+								<span class="discord-cmd-desc" id="discord-mockup-desc">แสดงคู่มือการใช้งานและแผงควบคุมระบบ Matcha V2 เบื้องต้น</span>
+							</div>
+						</div>
+					</div>
+					
+					<!-- Chat History / Bot Response -->
+					<div class="discord-chat-history" id="discord-chat-history">
+						<!-- Messages will be injected here via JS -->
+					</div>
+
+					<!-- Chat Input Box -->
+					<div class="discord-input-container">
+						<div class="discord-add-btn">
+							<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="8" x2="12" y2="16"></line><line x1="8" y1="12" x2="16" y2="12"></line></svg>
+						</div>
+						<div class="discord-input-box">
+							<span id="discord-mockup-typed"></span><span class="discord-cursor"></span>
+						</div>
+						<div class="discord-gift-btn">
+							<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="8" width="18" height="4" rx="1" ry="1"></rect><line x1="12" y1="8" x2="12" y2="21"></line><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 8 0 0 1 12 8a4.8 8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Server Nodes & Bot Dashboard -->
+	<section class="dashboard-section" id="status-dashboard">
+		<div class="container">
+			<div class="dashboard-header">
+				<div class="dashboard-title-group">
+					<h2 class="section-title" id="dashboard-title">สถานะ<span>บอท</span></h2>
+					<p style="color: var(--text-muted); font-size: 0.9rem;">ข้อมูลประสิทธิภาพการทำงานและสถิติของน้องมัทฉะแบบเรียลไทม์</p>
+				</div>
+			</div>
+			
+			<div class="dashboard-grid">
+				<!-- General Stats Card -->
+				<div class="card grid-col-4" id="card-general-stats">
+					<div class="card-title">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="12" y1="16" x2="12" y2="12"></line><line x1="12" y1="8" x2="12.01" y2="8"></line></svg>
+						ข้อมูลทั่วไป
+						<span class="card-subtitle" id="lbl-timestamp-stats">อัปเดตล่าสุด: --:--:--</span>
+					</div>
+					<div class="stat-group">
+						<div class="stat-item">
+							<span class="stat-lbl">จำนวนเซิร์ฟเวอร์</span>
+							<span class="stat-val" id="stat-guilds">-- ดิส</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-lbl">จำนวน Shards</span>
+							<span class="stat-val" id="stat-shards">-- Shards</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-lbl">จำนวนผู้ใช้รวม</span>
+							<span class="stat-val" id="stat-users">--</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-lbl">ค่าความหน่วง (Ping)</span>
+							<span class="stat-val" id="stat-latency">-- ms</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- HR Stats Card -->
+				<div class="card grid-col-4" id="card-player-stats">
+					<div class="card-title">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path><polyline points="14 2 14 8 20 8"></polyline><line x1="16" y1="13" x2="8" y2="13"></line><line x1="16" y1="17" x2="8" y2="17"></line><polyline points="10 9 9 9 8 9"></polyline></svg>
+						สถานะรายงานตัววันนี้
+						<span class="card-subtitle" id="lbl-timestamp-players">อัปเดตล่าสุด: --:--:--</span>
+					</div>
+					<div class="stat-group">
+						<div class="stat-item">
+							<span class="stat-lbl">เช็คอินรอบเช้าสำเร็จ</span>
+							<span class="stat-val" id="stat-playing">-- คน</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-lbl">เช็คอินรอบเย็นสำเร็จ</span>
+							<span class="stat-val" id="stat-idle">-- คน</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-lbl">คนขาดงานวันนี้</span>
+							<span class="stat-val" id="stat-absences">-- คน</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-lbl">ยื่นลางานสะสมวันนี้</span>
+							<span class="stat-val" id="stat-listeners">--</span>
+						</div>
+						<div class="stat-item">
+							<span class="stat-lbl">อัตรารายงานตัวสำเร็จ</span>
+							<span class="stat-val" id="stat-stutter">--</span>
+						</div>
+					</div>
+				</div>
+
+				<!-- Kuma Servers Status Card -->
+				<div class="card grid-col-4" id="card-server-status">
+					<div class="card-title">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+						<a href="https://client.kuma-studio.com/instances" target="_blank" style="text-decoration: underline; color: var(--accent-light); cursor: pointer;">สถานะเซิร์ฟ Kuma ↗</a>
+						<span class="card-subtitle" id="lbl-timestamp-nodes">อัปเดตล่าสุด: --:--:--</span>
+					</div>
+					<div class="node-list" id="node-status-list">
+						<div style="color: var(--text-muted); font-size: 0.9rem; text-align: center; padding: 2rem;">กำลังโหลดข้อมูลเซิร์ฟเวอร์...</div>
+					</div>
+				</div>
+
+				<!-- KumaVPS Nodes Grid Card -->
+				<div class="card grid-col-12" id="card-vps-status">
+					<div class="card-title">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="8" rx="2" ry="2"></rect><rect x="2" y="14" width="20" height="8" rx="2" ry="2"></rect><line x1="6" y1="6" x2="6.01" y2="6"></line><line x1="6" y1="18" x2="6.01" y2="18"></line></svg>
+						สถานะ KumaVPS Nodes
+						<span class="card-subtitle" id="lbl-timestamp-work">อัปเดตล่าสุด: --:--:--</span>
+					</div>
+					<div class="vps-nodes-grid" id="vps-nodes-container">
+						<div style="color: var(--text-muted); font-size: 0.9rem; padding: 1rem;">กำลังโหลดข้อมูล VPS Nodes...</div>
+					</div>
+				</div>
+
+				<!-- 24-hour graph status -->
+				<div class="card grid-col-8" id="card-activity-graph">
+					<div class="card-title">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"></path><path d="M18.7 8l-5.1 5.2-2.8-2.7L7 14.3"></path></svg>
+						<span id="chart-title-text" style="transition: opacity 0.5s ease;">ปริมาณการรายงานตัวใน 24 ชั่วโมงที่ผ่านมา</span>
+					</div>
+					<div class="chart-container" id="chart-canvas-wrapper">
+						<!-- SVG rendered dynamically -->
+					</div>
+				</div>
+
+				<!-- OS Terminal Logs -->
+				<div class="card grid-col-4" id="card-system-logs">
+					<div class="card-title">
+						<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"></polyline><line x1="12" y1="19" x2="20" y2="19"></line></svg>
+						MatchaV2 Console Monitor
+					</div>
+					<div class="console-log-box" id="console-logs">
+						<!-- Interactive logs appended dynamically -->
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer>
+		<div class="footer-content">
+			<p>© 2026 MatchaV2. All rights reserved. (พัฒนาโดย MapleMoon / TN 10 Backend Kong ด้วยภาษา Go)</p>
+			<div class="footer-links">
+				<a href="#hero">หน้าแรก</a>
+				<a href="#how-to-invite">เชิญบอท</a>
+				<a href="#how-to-play">คู่มือการใช้งาน</a>
+				<a href="https://client.kuma-studio.com/instances" target="_blank">สถานะเซิร์ฟเวอร์</a>
+			</div>
+		</div>
+	</footer>
+
+	<!-- Navigation Menu Modal -->
+	<div class="modal-overlay" id="commands-modal">
+		<div class="modal-content" style="max-width: 400px; padding: 2rem;">
+			<button class="modal-close" id="modal-close" aria-label="Close Modal">✕</button>
+			<h2 class="modal-title" style="text-align: center; margin-bottom: 2rem;">เมนูนำทาง</h2>
+			<div style="display: flex; flex-direction: column; gap: 1rem;">
+				<a href="#hero" class="nav-menu-link" onclick="document.getElementById('commands-modal').classList.remove('active')">🏠 หน้าหลัก</a>
+				<a href="#how-to-invite" class="nav-menu-link" onclick="document.getElementById('commands-modal').classList.remove('active')">🤖 วิธีเอาบอทเข้าดิสคอต</a>
+				<a href="#how-to-play" class="nav-menu-link" onclick="document.getElementById('commands-modal').classList.remove('active')">📖 คู่มือการใช้งาน</a>
+				<a href="#status-dashboard" class="nav-menu-link" onclick="document.getElementById('commands-modal').classList.remove('active')">📊 สถานะบอท</a>
+			</div>
+		</div>
+	</div>
+
+	<!-- Chatbot Widget -->
+	<div class="chatbot-widget" id="chatbot-widget">
+		<!-- Chatbot Window -->
+		<div class="chatbot-window" id="chatbot-window">
+			<div class="chatbot-header">
+				<div style="display: flex; align-items: center; gap: 0.5rem;">
+					<div class="chatbot-avatar">🍵</div>
+					<div>
+						<span style="display: block; font-weight: 600;">Matcha V2 Bot</span>
+						<span style="font-size: 0.8rem; color: var(--text-muted);">ผู้ช่วยตอบคำถามอัตโนมัติ</span>
+					</div>
+				</div>
+				<button class="chatbot-close" id="chatbot-close" aria-label="Close Chat">✕</button>
+			</div>
+			<div class="chatbot-messages" id="chatbot-messages">
+				<div class="chat-msg bot-msg">
+					สวัสดีครับ! ผมคือผู้ช่วย Matcha V2 🍵<br><br>มีคำถามเกี่ยวกับการใช้งานพิมพ์ถามผมได้เลยครับ เช่น:<br>- "เช็คอินยังไง"<br>- "ดึงสถิติทำไง"<br>- "แอดบอทเข้าดิสยังไง"
+				</div>
+			</div>
+			<div class="chatbot-input-area">
+				<input type="text" id="chatbot-input" class="chatbot-input" placeholder="พิมพ์ข้อความที่นี่..." aria-label="Chat input">
+				<button class="chatbot-send" id="chatbot-send" aria-label="Send message">
+					<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+				</button>
+			</div>
+		</div>
+
+		<!-- Chatbot Floating Button -->
+		<button class="chatbot-fab" id="chatbot-fab" aria-label="Open Chat">
+			<svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path></svg>
+		</button>
+	</div>
+
+	<!-- Scripts -->
+	<script src="js/api.js"></script>
+	<script src="js/chart.js"></script>
+	<script src="js/app2.js"></script>
+</body>
+</html>
